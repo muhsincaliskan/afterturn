@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build Afterturn.app and a disk image for Apple silicon and Intel Macs, on Linux.
 #
-# Needs Rust with both Apple targets, Node, xorriso, and:
+# Needs Rust with both Apple targets, Node, Python 3, xorriso, and:
 #   pip install ziglang cargo-zigbuild      cross-compiler and linker
 #   cargo install apple-codesign            signs the app (rcodesign)
 # The signature is ad hoc: it proves the app is intact, not who made it, so
@@ -26,10 +26,13 @@ MACOSX_DEPLOYMENT_TARGET=11.0 \
 
 cp target/universal2-apple-darwin/release/afterturn "$app/Contents/MacOS/afterturn"
 sed "s/@VERSION@/$version/" "$here/Info.plist" > "$app/Contents/Info.plist"
-cp "$here/AppIcon.icns" "$app/Contents/Resources/"
+cp "$here/AppIcon.icns" LICENSE "$app/Contents/Resources/"
+python3 packaging/third-party-notices.py aarch64-apple-darwin x86_64-apple-darwin \
+  > "$app/Contents/Resources/THIRD-PARTY-NOTICES.txt"
 rcodesign sign "$app"
 
 ln -s /Applications "$out/image/Applications"
+cp LICENSE "$app/Contents/Resources/THIRD-PARTY-NOTICES.txt" "$out/image/"
 xorriso -as mkisofs -quiet -V Afterturn -R -hfsplus \
   -o "$out/Afterturn-$version.dmg" "$out/image"
 (cd "$out" && sha256sum "Afterturn-$version.dmg" > "Afterturn-$version.dmg.sha256")
