@@ -1,0 +1,36 @@
+# search indexes / databases (.basic-memory/ is left by older versions)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.basic-memory/
+
+# secrets
+.env
+.env.*
+
+# temporary / OS files
+*.tmp
+*.swp
+*.bak-*
+.DS_Store
+tmp/
+
+# Local vault notes
+memory/**
+!memory/*/
+!memory/*/.gitkeep
+
+# Afterturn builds and isolated development instances
+/.dev/
+/target/
+/web/node_modules/
+/web/dist/
+/web/playwright-report/
+/web/test-results/
+.afterturn/
+
+__pycache__/
+*.tsbuildinfo

@@ -1,0 +1,39 @@
+# Afterturn home manifest. This file is synced with the rest of the home.
+# Paths accept ~, ${VAR} and ${VAR:-fallback}. Check each agent's locations on
+# your machines and adjust them here; `afterturn link --dry-run` shows the plan.
+
+[serve]
+port = 8765
+# How often `afterturn serve --sync` commits, pulls and pushes changes.
+sync_interval_secs = 120
+
+[handoff]
+# While a session keeps changing files, ask the agent for a handoff at most this often.
+ask_interval_mins = 30
+
+[[agents]]
+name = "claude"
+skills = "~/.claude/skills"
+instructions = "~/.claude/CLAUDE.md"
+mcp_add = "claude mcp add --transport http --scope user {name} {url}"
+hooks = "~/.claude/settings.json"
+
+[[agents]]
+name = "codex"
+skills = "${CODEX_HOME:-~/.codex}/skills"
+instructions = "${CODEX_HOME:-~/.codex}/AGENTS.md"
+mcp_add = "codex mcp add {name} --url {url}"
+hooks = "${CODEX_HOME:-~/.codex}/hooks.json"
+
+[[agents]]
+name = "copilot"
+skills = "${COPILOT_HOME:-~/.copilot}/skills"
+instructions = "${COPILOT_HOME:-~/.copilot}/copilot-instructions.md"
+mcp_add = "copilot mcp add --transport http {name} {url}"
+hooks = "${COPILOT_HOME:-~/.copilot}/hooks/afterturn.json"
+
+# MCP servers registered by `afterturn mcp`. With no entries, the local
+# Afterturn endpoint is registered as "afterturn".
+# [[mcp]]
+# name = "afterturn"
+# url = "http://127.0.0.1:8765/mcp"

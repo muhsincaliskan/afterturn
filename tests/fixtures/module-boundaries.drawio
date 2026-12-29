@@ -1,0 +1,28 @@
+<mxfile>
+  <diagram id="northstar-modules" name="Northstar module boundaries">
+    <mxGraphModel dx="1080" dy="420" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1080" pageHeight="420">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="heading" value="Northstar module boundaries" style="text;html=0;strokeColor=none;fillColor=none;align=left;fontSize=35;fontStyle=1;fontColor=#22322c;" vertex="1" parent="1">
+          <mxGeometry x="37" y="27" width="800" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="Meridian API&#xa;HTTP contract" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fdfcf5;strokeColor=#b3c4b8;fontColor=#22322c;fontSize=22;" vertex="1" parent="1">
+          <mxGeometry x="37" y="146" width="278" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="core" value="Payment core&#xa;Owns rules and ports" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dbe8dc;strokeColor=#b3c4b8;fontColor=#22322c;fontSize=22;" vertex="1" parent="1">
+          <mxGeometry x="401" y="146" width="278" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="adapters" value="Provider adapters&#xa;Implements core ports" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fdfcf5;strokeColor=#b3c4b8;fontColor=#22322c;fontSize=22;" vertex="1" parent="1">
+          <mxGeometry x="765" y="146" width="278" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="api-dependency" style="endArrow=block;endFill=1;strokeWidth=4;strokeColor=#235c4d;" edge="1" parent="1" source="api" target="core">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="adapter-dependency" style="endArrow=block;endFill=1;strokeWidth=4;strokeColor=#235c4d;" edge="1" parent="1" source="adapters" target="core">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
