@@ -24,7 +24,7 @@ Not verified yet:
 - The hooks inside real Claude Code, Codex and Copilot sessions.
 - The vault in the real Obsidian app. The work followed its documentation.
 - The Mac app on a real Mac. It is cross-compiled on Linux with `packaging/macos/build.sh`; its first start was tested on Linux with stand-ins for the dialogs, the browser and the service manager.
-- Recent changes on macOS and Windows. On Windows one sync test fails, because Git there checks notes out with CRLF line endings.
+- Recent changes on macOS and Windows. CI builds and runs the unit tests there; the acceptance scripts in `tests/` run only on Linux.
 - Whether agents suggest findings worth keeping, and whether they name the files and records that the links depend on.
 - Whether the weights in the search order suit a real vault. They are a first guess (`src/related.rs`).
 
