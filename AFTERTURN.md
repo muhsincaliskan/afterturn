@@ -38,7 +38,7 @@ Not verified yet:
 
 - Support more agents, such as Cursor, Gemini CLI and OpenCode. Skills, instructions and the MCP command for a new agent are entries in `afterturn.toml`. Automatic handoffs need code for each one: where its hooks live, their format, and how it accepts context at session start (`src/hooks.rs`, `src/session.rs`, `src/doctor.rs`). Start with an agent someone uses daily and can test. Contributors can add the ones they use, so describe these steps for them first.
 - An Apple developer certificate and notarization, so that macOS opens the app without the detour through its settings. It costs a yearly fee, so it waits.
-- Make it usable by other developers: prebuilt binaries for Linux and Windows with the notices of the bundled libraries, and a first setup watched with someone who did not build it.
+- Make it usable by other developers: prebuilt binaries for Linux and Windows (with the notices that `packaging/third-party-notices.py` collects), and a first setup watched with someone who did not build it.
 - Several named checkouts per project. Today each project observes one.
 - Closer links in Obsidian, if the developer wants them: write references in the frontmatter (`superseded_by`, `records`, `references`) as `"[[...]]"` so they show in its graph, and rename older records after their titles. Both change existing files and every reference to them, and all computers have to run the new version first.
 - Search by meaning, with a small local model behind the `SearchIndex` trait. First collect searches where the words failed.

@@ -346,4 +346,4 @@ This pilot binds to loopback only. Remote access (claude.ai or phone), live agen
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The Mac app contains other open-source software and a font; their notices are in `THIRD-PARTY-NOTICES.txt` on the disk image and inside the app.
