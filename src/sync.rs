@@ -2,7 +2,7 @@
 
 use crate::{
     cloud,
-    home::{Home, git, refresh_gitignore},
+    home::{Home, git, refresh_git_files},
     link, secrets,
 };
 use anyhow::{Result, bail};
@@ -107,7 +107,7 @@ pub fn sync(root: &Path, message: Option<&str>, allow_secrets: bool) -> Result<R
     if git(root, &["rev-parse", "--is-inside-work-tree"]).is_err() {
         bail!("{} is not a Git repository", root.display());
     }
-    refresh_gitignore(root)?;
+    refresh_git_files(root)?;
     if git(root, &["status", "--porcelain"])?.trim().is_empty() {
         report.committed = false;
     } else {
@@ -313,7 +313,15 @@ mod tests {
         let first = sync(&a, None, false)?;
         assert!(first.committed && first.pushed);
 
-        clone(&remote, &b)?;
+        // The default of Git for Windows, set here so that every system tests it.
+        let status = std::process::Command::new("git")
+            .args(["clone", "-q", "-c", "core.autocrlf=true"])
+            .arg(&remote)
+            .arg(&b)
+            .status()?;
+        assert!(status.success());
+        run(&b, &["config", "user.name", "Test"])?;
+        run(&b, &["config", "user.email", "test@example.test"])?;
         assert_eq!(fs::read_to_string(b.join("note.md"))?, "first\n");
         fs::write(b.join("other.md"), "from b\n")?;
         sync(&b, None, false)?;

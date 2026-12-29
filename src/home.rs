@@ -29,6 +29,12 @@ vault/.afterturn/*
 .DS_Store
 *.swp
 ";
+/// Git for Windows turns line endings into CRLF by default. Every computer must
+/// see the same bytes, because a note's revision is a hash of its file.
+const HOME_GITATTRIBUTES: &str = "\
+# Text files keep LF line endings on every computer.
+* text=auto eol=lf
+";
 /// What homes made before 2026-12-24 hold.
 const OLD_GITIGNORE: &str = "\
 # Machine-local Afterturn state: search index, runtime, locks and checkout paths.
@@ -42,9 +48,14 @@ vault/.obsidian/workspace*.json
 *.swp
 ";
 
-/// Bring an older home's `.gitignore` up to date, unless its owner changed it.
-/// Files Git already tracks stay tracked.
-pub fn refresh_gitignore(root: &Path) -> Result<()> {
+/// Bring an older home's `.gitignore` up to date and add a missing
+/// `.gitattributes`. What the owner wrote stays, and files Git already tracks
+/// stay tracked.
+pub fn refresh_git_files(root: &Path) -> Result<()> {
+    let attributes = root.join(".gitattributes");
+    if !attributes.exists() {
+        fs::write(&attributes, HOME_GITATTRIBUTES)?;
+    }
     let file = root.join(".gitignore");
     if fs::read_to_string(&file).is_ok_and(|text| text == OLD_GITIGNORE) {
         fs::write(&file, HOME_GITIGNORE)?;
@@ -153,6 +164,7 @@ impl Home {
         );
         write_new(&root.join(MANIFEST), DEFAULT_MANIFEST)?;
         write_new(&root.join(".gitignore"), HOME_GITIGNORE)?;
+        write_new(&root.join(".gitattributes"), HOME_GITATTRIBUTES)?;
         write_new(&root.join(INSTRUCTIONS), DEFAULT_INSTRUCTIONS)?;
         write_new(
             &root.join(SKILLS_DIR).join("afterturn-memory/SKILL.md"),
